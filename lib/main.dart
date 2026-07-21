@@ -1,6 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:isar/isar.dart';
+import 'package:path_provider/path_provider.dart';
 
-void main() {
+import 'schema.dart';
+import 'screens/root_tab_scaffold.dart';
+
+late final Isar isar;
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final dir = await getApplicationDocumentsDirectory();
+  isar = await Isar.open(
+    [ExpenseSchema, BudgetSchema],
+    directory: dir.path,
+  );
+
   runApp(const BudgetMonApp());
 }
 
@@ -9,12 +24,9 @@ class BudgetMonApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const CupertinoApp(
       title: 'BudgetMon',
-      theme: ThemeData(
-        colorSchemeSeed: Colors.teal,
-        useMaterial3: true,
-      ),
+      home: RootTabScaffold(),
     );
   }
 }
